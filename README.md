@@ -73,6 +73,40 @@ npm run dev     # chạy app ở chế độ dev
 npm run build   # đóng gói cài đặt (.msi / .exe trong src-tauri/target/release/bundle)
 ```
 
+## Ký số (code signing)
+
+Bộ cài phát hành (GitHub Release) được ký bằng **chứng chỉ tự ký** (self-signed,
+CN="Minimal Browser") tạo trên máy build:
+
+- Chữ ký chứng minh tính toàn vẹn của file và tên publisher, nhưng Windows
+  vẫn hiện cảnh báo "unknown publisher" cho tới khi có chứng chỉ thương mại
+  (OV/EV từ CA) — muốn SmartScreen hết cảnh báo cần mua chứng chỉ OV/EV.
+- File cấu hình ký theo máy nằm ở `src-tauri/tauri.windows.conf.json`
+  (đã gitignore vì chứa thumbprint riêng của máy build):
+
+  ```json
+  { "bundle": { "windows": {
+      "certificateThumbprint": "<thumbprint của bạn>",
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "http://timestamp.digicert.com"
+  } } }
+  ```
+
+- Tạo chứng chỉ tự ký mới (PowerShell, máy của bạn):
+
+  ```powershell
+  $cert = New-SelfSignedCertificate -Type CodeSigningCert `
+    -Subject "CN=Minimal Browser" -CertStoreLocation Cert:\CurrentUser\My `
+    -KeyUsage DigitalSignature -HashAlgorithm SHA256 -NotAfter (Get-Date).AddYears(5)
+  $cert.Thumbprint
+  ```
+
+  rồi điền thumbprint vào file override ở trên và build lại như thường lệ
+  (`npm run build`) — bundler sẽ tự ký app + bộ cài bằng `signtool.exe`.
+- Public cert (chỉ khóa công khai, không chứa khóa riêng) nằm ở
+  `certs/minimal-browser.cer` để người dùng tự lựa chọn import vào
+  Trusted Root nếu muốn. **Không bao giờ commit khóa riêng (.pfx) lên git.**
+
 ## Cấu trúc
 
 ```

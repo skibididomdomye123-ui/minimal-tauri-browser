@@ -1,3 +1,7 @@
 node_modules/
 src-tauri/target/
 src-tauri/gen/
+# Local code-signing config (machine-specific thumbprint) and private keys — never commit
+src-tauri/tauri.windows.conf.json
+*.pfx
+*.pvk
