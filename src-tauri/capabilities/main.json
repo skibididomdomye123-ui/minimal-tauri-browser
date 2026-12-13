@@ -1,0 +1,14 @@
+{
+  "identifier": "main-toolbar",
+  "description": "Toolbar webview only",
+  "webviews": ["toolbar"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "allow-navigate-to",
+    "allow-go-back",
+    "allow-go-forward",
+    "allow-reload-page",
+    "allow-go-home"
+  ]
+}

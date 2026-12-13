@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #111111;
+  color: #eeeeee;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+header {
+  height: 56px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: #111111;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.nav-buttons button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #eeeeee;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.nav-buttons button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-buttons button:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-buttons button:focus-visible {
+  outline: 2px solid #eeeeee;
+  outline-offset: 2px;
+}
+
+#nav-form {
+  flex: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+#address {
+  width: 100%;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: #eeeeee;
+  font: inherit;
+  font-size: 14px;
+}
+
+#address::placeholder {
+  color: #9a9a9a;
+}
+
+#address:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+#address:focus-visible {
+  outline: 2px solid #eeeeee;
+  outline-offset: 2px;
+}
+
+#address.error {
+  border-color: #e5484d;
+  outline: 2px solid rgba(229, 72, 77, 0.65);
+  outline-offset: 1px;
+}
